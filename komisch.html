@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>System Scan</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .terminal {
+            white-space: pre-wrap;
+            line-height: 1.2;
+            font-size: 14px;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .hacked-message {
+            color: #ff0000;
+            font-size: 2em;
+            text-align: center;
+            margin-top: 50px;
+            text-shadow: 0 0 10px #ff0000;
+            animation: glitch 0.5s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal" id="terminal"></div>
+    <div class="hacked-message" id="hackedMessage" style="display: none;">DU WURDEST GEHACKT!</div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const hackedMessage = document.getElementById('hackedMessage');
+        
+        let lines = [];
+        
+        function addLine(text) {
+            lines.push(text);
+            if (lines.length > 25) {
+                lines.shift();
+            }
+            terminal.textContent = lines.join('\n');
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+        
+        function randomHex(length) {
+            return Array.from({length}, () => 
+                Math.floor(Math.random() * 16).toString(16)
+            ).join('');
+        }
+        
+        function randomIP() {
+            return Array.from({length: 4}, () => 
+                Math.floor(Math.random() * 256)
+            ).join('.');
+        }
+        
+        // Start der Hack-Animation
+        setTimeout(() => {
+            addLine('C:\\>scan_system.exe --target=LOCAL');
+            addLine('Initializing system scan...');
+        }, 1000);
+        
+        setTimeout(() => {
+            addLine('Searching for network vulnerabilities...');
+            addLine('Found 3 open ports');
+        }, 2000);
+        
+        setTimeout(() => {
+            addLine('Accessing user data...');
+            // Daten-"Diebstahl" Simulation
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    addLine(`[DATA_STREAM] ${randomHex(32)} | ${randomIP()}:${Math.floor(Math.random() * 65535)}`);
+                }, i * 100);
+            }
+        }, 3500);
+        
+        setTimeout(() => {
+            addLine('Extracting passwords...');
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    addLine(`[PWD_FOUND] User_${i} : ******** | Hash: ${randomHex(40)}`);
+                }, i * 150);
+            }
+        }, 5000);
+        
+        setTimeout(() => {
+            addLine('Downloading sensitive files...');
+            const fileTypes = ['.docx', '.pdf', '.jpg', '.zip', '.xlsx'];
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const progress = Math.floor(Math.random() * 100);
+                    const file = `file_${i}${fileTypes[Math.floor(Math.random() * fileTypes.length)]}`;
+                    addLine(`[DOWNLOAD] ${file} [${'='.repeat(progress/10)}${' '.repeat(10-progress/10)}] ${progress}%`);
+                }, i * 120);
+            }
+        }, 7000);
+        
+        setTimeout(() => {
+            addLine('Installing backdoor...');
+            addLine('Backdoor active on port 4444');
+            addLine('Establishing remote connection...');
+            addLine('Connection established!');
+        }, 9000);
+        
+        setTimeout(() => {
+            addLine('');
+            addLine('SYSTEM COMPROMISED!');
+            addLine('All data has been extracted');
+            addLine('----------------------------------------');
+            
+            // Zeige die "GEHACKT" Nachricht
+            hackedMessage.style.display = 'block';
+            
+            // Weiterleitung nach 3 Sekunden
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        }, 11000);
+        
+        // Cursor blinken lassen
+        setInterval(() => {
+            if (terminal.textContent.endsWith('_')) {
+                terminal.textContent = terminal.textContent.slice(0, -1);
+            } else {
+                terminal.textContent += '_';
+            }
+        }, 500);
+    </script>
+</body>
+</html>
